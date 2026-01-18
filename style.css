@@ -1,0 +1,86 @@
+:root {
+    --bg-maziwa: #fdfcf0; 
+    --kijivu-safi: #f4f4f4;
+    --text-dark: #333;
+    --primary: #2c3e50;
+    --accent: #ffc107;
+}
+
+body { 
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+    background-color: var(--bg-maziwa); 
+    color: var(--text-dark); 
+    margin: 0; padding: 0;
+}
+
+/* Header & Sidebar */
+header { background: white; padding: 15px 20px; display: flex; align-items: center; box-shadow: 0 2px 5px rgba(0,0,0,0.05); position: sticky; top: 0; z-index: 1000; }
+.menu-btn { font-size: 24px; cursor: pointer; border: none; background: none; }
+#members-sidebar { position: fixed; top: 0; left: -300px; width: 280px; height: 100%; background: white; z-index: 4000; transition: 0.4s; padding: 20px; box-shadow: 5px 0 15px rgba(0,0,0,0.1); }
+.member-row { display: flex; align-items: center; padding: 10px 0; border-bottom: 1px solid #f0f0f0; }
+.member-img { width: 40px; height: 40px; border-radius: 50%; margin-right: 15px; }
+
+/* Cards & Containers */
+.container { max-width: 800px; margin: 20px auto; padding: 0 15px; }
+.card { background: white; border-radius: 12px; padding: 20px; margin-bottom: 20px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); border: 1px solid #eee; position: relative; }
+.card.expanded { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: 3000; margin: 0; border-radius: 0; overflow-y: auto; }
+.card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+.expand-btn { background: none; border: none; font-size: 22px; cursor: pointer; color: var(--primary); }
+
+/* Chat & Reply Feature */
+#chat-box { height: 300px; overflow-y: auto; border: 1px solid #eee; padding: 10px; background: #fafafa; border-radius: 6px; }
+.message-item { margin-bottom: 12px; padding: 8px; border-radius: 8px; background: white; border: 1px solid #f0f0f0; }
+.reply-container { background: #f0f0f0; border-left: 4px solid var(--primary); padding: 5px 10px; margin-bottom: 5px; border-radius: 4px; font-size: 0.85em; color: #555; }
+#reply-preview-area { display: none; background: #e2e8f0; padding: 10px; border-left: 5px solid var(--primary); position: relative; border-radius: 8px 8px 0 0; }
+.close-reply { position: absolute; right: 10px; top: 5px; cursor: pointer; font-size: 20px; }
+.chat-input-area { display: flex; gap: 8px; background: white; padding: 10px 0; }
+
+/* Common Elements */
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 12px; border-bottom: 1px solid #ddd; }
+th { background: var(--kijivu-safi); }
+input { width: 100%; padding: 12px; margin: 8px 0; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box; }
+.btn-main { background: var(--primary); color: white; padding: 12px; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; }
+#announcement-section { background: #fff3cd; border-left: 5px solid var(--accent); padding: 15px; margin-bottom: 20px; border-radius: 8px; }
+/* Ongeza hizi chini ya kodi zako za awali za CSS */
+
+#record-status {
+    display: none;
+    text-align: center;
+    color: #e74c3c;
+    font-size: 13px;
+    font-weight: bold;
+    padding: 5px;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    0% { opacity: 1; }
+    50% { opacity: 0.4; }
+    100% { opacity: 1; }
+}
+
+#record-btn {
+    transition: transform 0.2s, background 0.2s;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+#record-btn:active {
+    transform: scale(1.3);
+    background: #c0392b !important;
+}
+
+audio {
+    max-width: 100%;
+    height: 35px;
+    margin-top: 5px;
+}
+
+.message-item {
+    padding: 10px;
+    border-radius: 10px;
+    background: #fff;
+    margin-bottom: 10px;
+    border: 1px solid #f0f0f0;
+}

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Family Connect Pro</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="members-sidebar">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+            <h3>Family Members</h3>
+            <button onclick="toggleMenu()" style="border:none; background:none; font-size:30px; cursor:pointer;">&times;</button>
+        </div>
+        <div id="members-list"></div>
+    </div>
+
+    <header>
+        <button class="menu-btn" onclick="toggleMenu()">&#9776;</button>
+        <h2 style="margin-left:15px; font-size: 18px;">Family Dashboard</h2>
+    </header>
+
+    <div id="auth-container" class="container">
+        <div class="card" style="text-align:center; margin-top:50px;">
+            <h2>Karibu One Family</h2>
+            <button onclick="ingiaNaGoogle()" class="btn-main">Ingia na Google</button>
+        </div>
+    </div>
+
+    <div id="main-app" class="container" style="display:none;">
+        <div id="announcement-section">
+            <strong>📢 Tangazo:</strong> <span id="ann-text"></span>
+        </div>
+
+        <div class="card" id="card-chat">
+            <div class="card-header">
+                <h3>💬 Mawasiliano</h3>
+                <button class="expand-btn" onclick="toggleExpand('card-chat')">⛶</button>
+            </div>
+            
+            <div id="chat-box"></div>
+
+            <div id="reply-preview-area">
+                <span class="close-reply" onclick="cancelReply()">&times;</span>
+                <small id="reply-to-user" style="font-weight:bold; color:var(--primary);"></small><br>
+                <small id="reply-to-text"></small>
+            </div>
+
+            <div id="record-status">🔴 Inarekodi... Usiachie kitufe</div>
+
+            <div class="chat-input-area">
+                <input type="text" id="chat-input" placeholder="Andika au shikilia Mic...">
+                <button id="record-btn" class="btn-main" style="width: 50px; background: #e74c3c; margin: 0 5px;">🎤</button>
+                <button onclick="tumaUjumbe()" class="btn-main" style="width: 80px;">Tuma</button>
+            </div>
+        </div>
+
+        <div class="card" id="card-calendar">
+            <div class="card-header">
+                <h3>📅 Ratiba ya Matukio</h3>
+                <button class="expand-btn" onclick="toggleExpand('card-calendar')">⛶</button>
+            </div>
+            <table>
+                <thead><tr><th>Tukio</th><th>Tarehe</th><th>Mhusika</th></tr></thead>
+                <tbody id="calendar-table-body"></tbody>
+            </table>
+            <div style="margin-top:15px;">
+                <input type="text" id="event-title" placeholder="Jina la Tukio">
+                <input type="date" id="event-date">
+                <button onclick="hifadhiTukio()" class="btn-main">Hifadhi</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="script.js"></script>
+</body>
+</html>
